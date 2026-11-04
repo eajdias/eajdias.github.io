@@ -3,79 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emmanuel Dias — @eajdias</title>
-<meta name="description" content="Emmanuel Dias (@eajdias): ferramentas de desenvolvimento em Go e sistemas omnichannel em produção.">
+<title>Emmanuel Dias — @eajdias | Dev Tools & Omnichannel</title>
+<meta name="description" content="Emmanuel Dias (@eajdias): CLI envctl em Go e plataforma omnichannel Zscan em produção. Projetos, stack e contato.">
+<meta property="og:title" content="Emmanuel Dias — @eajdias">
+<meta property="og:description" content="Ferramentas de desenvolvimento em Go e sistemas omnichannel em produção.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eajdias.github.io/">
 <style>
-  :root { --bg: #1a1b26; --panel: #24283b; --text: #c0caf5; --dim: #9aa5ce; --accent: #7aa2f7; --green: #9ece6a; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; padding: 2rem 1rem 4rem; }
-  main { max-width: 720px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 2.5rem; }
-  header h1 { font-size: 2rem; }
-  header p.handle { color: var(--dim); margin: .25rem 0 1rem; }
-  header p.tag { font-size: 1.05rem; }
-  h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 2rem 0 .75rem; border-bottom: 1px solid var(--panel); padding-bottom: .35rem; }
-  .card { background: var(--panel); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .75rem; }
-  .card h3 { font-size: 1.05rem; margin-bottom: .25rem; }
-  .card h3 a { color: var(--accent); text-decoration: none; }
-  .card h3 a:hover { text-decoration: underline; }
-  .card p { font-size: .95rem; }
-  .card .lang { color: var(--dim); font-size: .8rem; margin-top: .35rem; display: block; }
-  .pills span { display: inline-block; background: var(--panel); border-radius: 999px; padding: .25rem .8rem; margin: 0 .35rem .5rem 0; font-size: .85rem; }
-  footer { text-align: center; margin-top: 3rem; color: var(--dim); font-size: .9rem; }
-  footer a { color: var(--green); }
+  :root { --bg:#1a1b26; --panel:#24283b; --text:#c0caf5; --dim:#9aa5ce; --accent:#7aa2f7; --green:#9ece6a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; }
+  nav { position:sticky; top:0; background:rgba(26,27,38,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--panel); z-index:10; }
+  nav div { max-width:760px; margin:0 auto; padding:.7rem 1rem; display:flex; gap:1.2rem; align-items:center; }
+  nav a { color:var(--dim); text-decoration:none; font-size:.9rem; }
+  nav a:hover { color:var(--accent); }
+  nav .brand { color:var(--text); font-weight:700; margin-right:auto; }
+  main { max-width:760px; margin:0 auto; padding:2rem 1rem 4rem; }
+  .hero { text-align:center; padding:3rem 0 2rem; }
+  .hero h1 { font-size:2.2rem; }
+  .hero .handle { color:var(--dim); margin:.25rem 0 1rem; }
+  .hero .tag { font-size:1.1rem; max-width:34rem; margin:0 auto 1.5rem; }
+  .cta { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; }
+  .cta a { padding:.6rem 1.3rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .cta .primary { background:var(--accent); color:#1a1b26; }
+  .cta .ghost { border:1px solid var(--accent); color:var(--accent); }
+  h2 { font-size:1rem; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:2.5rem 0 .8rem; border-bottom:1px solid var(--panel); padding-bottom:.35rem; }
+  .card { background:var(--panel); border-radius:10px; padding:1rem 1.2rem; margin-bottom:.8rem; }
+  .card h3 { font-size:1.05rem; margin-bottom:.25rem; }
+  .card h3 a { color:var(--accent); text-decoration:none; }
+  .card h3 a:hover { text-decoration:underline; }
+  .card p { font-size:.95rem; }
+  .card .meta { color:var(--dim); font-size:.8rem; margin-top:.4rem; display:block; }
+  .pills span { display:inline-block; background:var(--panel); border-radius:999px; padding:.25rem .8rem; margin:0 .35rem .5rem 0; font-size:.85rem; }
+  .contact { text-align:center; }
+  .contact a { color:var(--green); }
+  #top { position:fixed; right:1rem; bottom:1rem; background:var(--panel); color:var(--text); border:1px solid var(--accent); border-radius:8px; padding:.5rem .7rem; text-decoration:none; font-size:.85rem; }
+  footer { text-align:center; color:var(--dim); font-size:.85rem; margin-top:3rem; }
+  @media (max-width:520px){ .hero h1{font-size:1.7rem;} nav div{gap:.8rem;} }
 </style>
 </head>
 <body>
-<main>
-  <header>
+<nav><div>
+  <a class="brand" href="#top0">@eajdias</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#stack">Stack</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#contato">Contato</a>
+</div></nav>
+<main id="top0">
+  <div class="hero">
     <h1>Emmanuel Dias</h1>
     <p class="handle">@eajdias no GitHub</p>
     <p class="tag">Construo ferramentas de desenvolvimento e sistemas de atendimento omnichannel em produção.</p>
-  </header>
+    <div class="cta">
+      <a class="primary" href="https://github.com/eajdias">GitHub</a>
+      <a class="ghost" href="https://www.linkedin.com/in/eajdias/">LinkedIn</a>
+      <a class="ghost" href="mailto:eajdias@gmail.com">E-mail</a>
+    </div>
+  </div>
 
-  <h2>Projetos públicos</h2>
+  <h2 id="projetos">Projetos</h2>
   <div class="card">
     <h3><a href="https://github.com/eajdias/envctl">envctl</a></h3>
     <p>Provisionador determinístico em Go: replicação 1:1 de ambientes dev e VPS como agentes autônomos de IA.</p>
-    <span class="lang">Go · Docker</span>
+    <span class="meta">Go · Docker · OpenCode/CommandCode</span>
   </div>
   <div class="card">
     <h3><a href="https://github.com/eajdias/FlowTrainerPro">FlowTrainerPro</a></h3>
     <p>Simulador de pregão para treino de leitura de Order Flow no Mini Dólar (WDO), sem dinheiro real.</p>
-    <span class="lang">TypeScript</span>
+    <span class="meta">TypeScript</span>
   </div>
   <div class="card">
     <h3><a href="https://github.com/eajdias/messagebird_dashboard">messagebird_dashboard</a></h3>
     <p>Dashboard omnichannel (FastAPI) do atendimento Bird API: WhatsApp, webchat, Messenger e Instagram — BSC, auditoria, exportação Excel/PDF.</p>
-    <span class="lang">Python</span>
+    <span class="meta">Python · FastAPI</span>
   </div>
   <div class="card">
     <h3><a href="https://github.com/eajdias/MessageBird_API_Reports">MessageBird_API_Reports</a></h3>
     <p>Gerador standalone de relatórios da API Omnichannel MessageBird (sync + relatórios avançados).</p>
-    <span class="lang">Python</span>
-  </div>
-
-  <h2>Família Zscan <small>(repos privados)</small></h2>
-  <div class="card">
-    <h3>zscan-omnichannel</h3>
-    <p>Plataforma de suporte técnico e ouvidoria via webhooks MessageBird — BSC, auditoria, importação.</p>
-    <span class="lang">TypeScript · NestJS · Next.js · PostgreSQL</span>
+    <span class="meta">Python</span>
   </div>
   <div class="card">
-    <h3>zscan_mcp</h3>
-    <p>Servidor MCP do ecossistema Zscan EVO — conecta LLMs aos produtos Zscan.</p>
-    <span class="lang">Model Context Protocol</span>
+    <h3>Família Zscan <span style="color:var(--dim)">(repos privados)</span></h3>
+    <p><strong>zscan-omnichannel</strong> — suporte técnico e ouvidoria via webhooks Messagebird (NestJS + Next.js). <strong>zscan_mcp</strong> — servidor MCP do ecossistema Zscan EVO. <strong>zscan-chatbot</strong> — chatbot comercial com n8n.</p>
+    <span class="meta">TypeScript · NestJS · Next.js · PostgreSQL · n8n</span>
   </div>
 
-  <h2>Stack</h2>
+  <h2 id="stack">Stack</h2>
   <div class="pills">
-    <span>Go</span><span>TypeScript</span><span>Python</span><span>NestJS</span><span>PostgreSQL</span><span>Docker</span><span>n8n</span><span>Linux</span><span>Git</span>
+    <span>Go</span><span>TypeScript</span><span>Python</span><span>NestJS</span><span>Next.js</span><span>PostgreSQL</span><span>Docker</span><span>n8n</span><span>Linux</span><span>Git</span>
   </div>
 
-  <footer>
-    Tudo começa no <a href="https://github.com/eajdias">github.com/eajdias</a>
-  </footer>
+  <h2 id="sobre">Sobre</h2>
+  <p>Sou desenvolvedor focado em tooling e sistemas em produção: CLIs que padronizam ambientes, automação de VPS e plataformas de atendimento com auditoria e métricas. Meu trabalho aberto está no GitHub; a família Zscan (omnichannel, MCP, chatbot) roda em ambiente privado.</p>
+
+  <h2 id="contato">Contato</h2>
+  <p class="contact">
+    <a href="mailto:eajdias@gmail.com">eajdias@gmail.com</a> ·
+    <a href="https://www.linkedin.com/in/eajdias/">LinkedIn</a> ·
+    <a href="https://github.com/eajdias">GitHub</a>
+  </p>
+
+  <footer>Emmanuel Dias · feito em HTML puro, sem build · <a href="https://github.com/eajdias">github.com/eajdias</a></footer>
 </main>
+<a id="top" href="#top0">↑ topo</a>
 </body>
 </html>
